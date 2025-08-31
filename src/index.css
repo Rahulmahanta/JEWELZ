@@ -1,0 +1,166 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  margin: 0;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto,
+    'Helvetica Neue', Arial, 'Noto Sans', 'Liberation Sans', sans-serif,
+    'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #FAF9F6;
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #a855f7;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #7c3aed;
+}
+
+/* Print styles - Single page optimization */
+@media print {
+  body {
+    background: white !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    font-size: 10px !important;
+    line-height: 1.1 !important;
+    max-height: 100vh !important;
+    overflow: hidden !important;
+  }
+  
+  .print\\:hidden {
+    display: none !important;
+  }
+  
+  .print\\:shadow-none {
+    box-shadow: none !important;
+  }
+  
+  .print\\:border-none {
+    border: none !important;
+  }
+  
+  /* Ensure proper page breaks */
+  .page-break {
+    page-break-before: always;
+  }
+  
+  /* A4 page setup - Single page */
+  @page {
+    size: A4 portrait;
+    margin: 0.5cm;
+  }
+  
+  /* Hide background colors and shadows for better printing */
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  
+  /* Ensure invoice fits on single A4 page */
+  main {
+    max-width: 210mm !important;
+    margin: 0 auto !important;
+    height: 100vh !important;
+    overflow: hidden !important;
+    page-break-inside: avoid !important;
+  }
+  
+  /* Reduce padding for single page layout */
+  .p-6 {
+    padding: 0.25rem !important;
+  }
+  
+  .py-8 {
+    padding-top: 0.25rem !important;
+    padding-bottom: 0.25rem !important;
+  }
+  
+  .px-4, .px-6, .px-8 {
+    padding-left: 0.125rem !important;
+    padding-right: 0.125rem !important;
+  }
+  
+  /* Reduce margins for single page */
+  .m-4, .m-6, .m-8 {
+    margin: 0.125rem !important;
+  }
+  
+  .my-4, .my-6, .my-8 {
+    margin-top: 0.125rem !important;
+    margin-bottom: 0.125rem !important;
+  }
+  
+  .mx-4, .mx-6, .mx-8 {
+    margin-left: 0.125rem !important;
+    margin-right: 0.125rem !important;
+  }
+  
+  /* Reduce spacing between elements */
+  .space-y-4 > * + * {
+    margin-top: 0.125rem !important;
+  }
+  
+  .space-y-6 > * + * {
+    margin-top: 0.25rem !important;
+  }
+  
+  .space-y-8 > * + * {
+    margin-top: 0.25rem !important;
+  }
+  
+  /* Reduce table row heights */
+  tr {
+    height: auto !important;
+    min-height: 20px !important;
+  }
+  
+  td, th {
+    padding: 0.125rem 0.25rem !important;
+    font-size: 9px !important;
+  }
+  
+  /* Reduce header and footer sizes */
+  h1, h2, h3 {
+    margin: 0.125rem 0 !important;
+    line-height: 1.1 !important;
+  }
+  
+  h1 {
+    font-size: 14px !important;
+  }
+  
+  h2 {
+    font-size: 12px !important;
+  }
+  
+  h3 {
+    font-size: 10px !important;
+  }
+  
+  /* Ensure content fits on single page */
+  .invoice-container {
+    max-height: 100vh !important;
+    overflow: hidden !important;
+    page-break-inside: avoid !important;
+  }
+}
